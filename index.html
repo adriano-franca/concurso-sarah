@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Cronograma até a prova</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d13);--ink:light-dark(#17090f,#fdeef3);--pink:light-dark(#c2185b,#ff7fab);--field:light-dark(#fcdce7,#3d1526);--line:light-dark(#eab0c5,#6d2f48);--soft:light-dark(#6b4654,#d3a8b8);--in:light-dark(#fff,#1a0d13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1240px)/2),4vw)}
+.pinkb{background:var(--field)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;font-stretch:88%}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;font-stretch:88%}
+h3{font-size:18px;font-weight:700}
+header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;padding-bottom:20px!important}
+header b{font-size:clamp(32px,5vw,50px);line-height:1;color:var(--pink);font-weight:800}
+.links{display:flex;gap:20px;overflow-x:auto;padding-top:0;padding-bottom:10px}.links a{flex:none;color:var(--ink);padding:10px 0;font-weight:600}
+#msg{font-size:14px;color:var(--soft);min-height:21px}#msg.bad{color:var(--pink);font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:none;border-radius:22px;font-weight:600}
+.btn:disabled{opacity:.35;cursor:default}
+#day{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 48px}
+.top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.task{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.task small{display:block;color:var(--soft);font-size:14px}.task[aria-pressed=true] span.t{color:var(--soft)}
+.o{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--pink);color:var(--pink);font-weight:700;font-size:15px;background:var(--in)}
+[aria-pressed=true]>.o{background:var(--ink);border-color:var(--ink);color:var(--ink)}
+label{display:block;font-weight:600;font-size:15px}
+input,textarea{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--in);font-size:16px;font-weight:400}
+textarea{min-height:92px;resize:vertical}
+input:disabled,textarea:disabled{opacity:.6}
+.q{display:grid;grid-template-columns:1fr 88px 88px;gap:8px;align-items:end;margin:8px 0 14px}.q p{font-size:15px;align-self:center}
+.err{color:var(--pink);font-size:14px;font-weight:600;grid-column:1/-1}
+.side{display:grid;gap:10px;align-content:start}
+#sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:24px 16px;margin-top:20px}
+.wk{border-top:6px solid var(--pink);padding-top:8px}.wk p{font-size:14px;color:var(--soft)}
+.row{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+.row.sel{background:var(--field)}
+.row .d{flex:1;min-height:44px;border:0;background:none;text-align:left;padding:0 0 0 4px;font-size:14px;line-height:1.2;font-weight:600}
+.row.today .d{color:var(--pink);font-weight:800}
+.row .b{border:0;background:none;padding:0;width:28px;height:44px;display:grid;place-items:center}
+.row .o{width:25px;height:25px;font-size:12px;border-width:1.5px}
+.row.late [aria-pressed=false]>.o{border-style:dashed;background:var(--field)}
+.row i{font-style:normal;font-size:14px;color:var(--soft);padding-right:6px}
+.key{font-size:15px;max-width:70ch;margin-top:8px;color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:22px 0 32px}.nums b{display:block;font-size:clamp(30px,4vw,46px);line-height:1.1;font-weight:800;font-stretch:88%}.nums span{font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) 1fr 6.5em;gap:12px;align-items:center;padding:7px 0;font-size:15px}.bar div{height:18px;background:var(--in);border-radius:9px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--ink)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.disc{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0}
+.disc>button{border:0;background:none;padding:0;width:44px;height:44px;display:grid;place-items:center}.disc .o{font-size:12px}
+summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}summary em{font-style:normal;font-weight:400;color:var(--soft)}
+.disc p{max-width:70ch;margin-bottom:12px}.fld{display:grid;grid-template-columns:120px 1fr;gap:12px;padding-bottom:12px}
+.file{display:inline-flex;align-items:center;font-size:16px;cursor:pointer;position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}.file:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.sims{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}.sims>div{border-top:6px solid var(--pink);padding-top:10px;display:grid;gap:8px;align-content:start}
+#discs{margin-top:14px}
+@media(max-width:760px){#day,.two{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:1fr 1fr}.sims{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#sheet{grid-template-columns:minmax(0,1fr)}.row .b{width:44px}.row .o{width:30px;height:30px;font-size:14px}.fld{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:1fr 1fr}.q p{grid-column:1/-1}}
+</style></head><body>
+<header class="band"><div><h1>Cronograma até a prova</h1><p id="msg" role="status">Carregando seu progresso…</p></div><p><b id="left"></b> <span id="leftt"></span></p></header>
+<nav class="links band" aria-label="Seções"><a href="#folha">Folha do cronograma</a><a href="#progresso">Progresso</a><a href="#discursivas">Discursivas</a><a href="#simulados">Simulados</a><a href="https://claude.ai/artifact/W3e2b4gi6KgUSGpz16aL92">Análise de erros</a><a href="https://claude.ai/artifact/Mqq2m9xz6Tv8aRrfaEdL7P">Caderno de estudo</a></nav>
+<section class="band pinkb" id="day" aria-label="Dia selecionado"></section>
+<section class="band" id="folha"><h2>Folha do cronograma</h2><p class="key">Preencha a bolinha ao terminar o bloco. A e B são a teoria dos dois assuntos, Q são as questões, F é o fechamento e R é a revisão de erros. Nos domingos de simulado, S é a prova e C é a correção. Bolinha tracejada é bloco atrasado.</p><div id="sheet"></div></section>
+<section class="band pinkb" id="progresso"><h2>Progresso</h2><div class="nums" id="nums"></div><div class="two"><div><h3>Horas concluídas por semana</h3><div id="weeks"></div></div><div><h3>Acerto nas questões por bloco do edital</h3><div id="acc"></div></div></div></section>
+<section class="band" id="discursivas"><h2>12 discursivas</h2><p class="key">Uma questão, até 30 linhas, à mão, em 55 minutos. A nota vai até 50 pontos, como na prova. Os enunciados são autorais.</p><div id="discs"></div></section>
+<section class="band pinkb" id="simulados"><h2>3 simulados</h2><p class="key">60 questões e uma discursiva em 4 horas. Os erros de cada um definem os ajustes da semana seguinte.</p><div class="sims" id="sims"></div></section>
+<section class="band" id="copia"><h2>Cópia do progresso</h2><p class="key">As marcações ficam só neste navegador. Para passar ao celular ou a outro computador, baixe a cópia aqui e restaure lá.</p><div class="nav" style="margin-top:16px"><button class="btn" id="exp">Baixar cópia</button><label class="btn file" for="imp">Restaurar cópia<input type="file" id="imp" accept=".json,application/json"></label></div></section>
+<script>{
+const $=i=>document.getElementById(i),T={D:'Engenharia de dados',S:'Engenharia de software',P:'Análise de dados',I:'Inteligência artificial',A:'Arquitetura',G:'Gestão e LGPD',V:'Desenvolvimento',X:'Vários blocos'};
+// data | assunto A | bloco | assunto B | bloco | fechamento
+const RAW=`2026-12-30|Dado, informação e conhecimento; dados estruturados e abertos|D|Data warehouse, data mart, data lake; OLTP e OLAP; Inmon e Kimball|D|12 perguntas da análise de erros
+2026-12-31|Modelagem dimensional: fato, dimensão, granularidade, estrela e floco de neve|D|||8 perguntas adicionais da análise de erros
+2027-01-01|||||
+2027-01-02|Operações OLAP, SCD, ETL/ELT, transferência de arquivos|D|Modelagem conceitual, lógica e física; abordagem relacional|D|D1
+2027-01-03|Normalização e integridade referencial|D|SQL: DDL, DML e joins|D|Escrever 10 consultas SQL à mão
+2027-01-04|SQL: agregação, subconsultas e funções de janela|D|Python: tipos, estruturas, funções e pandas|P|Prever a saída de 10 trechos de Python
+2027-01-05|PL/SQL: blocos, cursores, exceções, procedures e functions|D|IA: fundamentos, aprendizado de máquina e métricas|I|Escrever 1 procedure e 1 function
+2027-01-06|PL/SQL: triggers, packages, jobs e views|D|Redes neurais e deep learning|I|D2
+2027-01-07|Transações, concorrência, índices e planos de execução|P|Linguagem natural, IA generativa e engenharia de prompt|I|Interpretar 3 planos de execução
+2027-01-08|Administração de banco, big data, NoSQL e bancos vetoriais|D|Agentes de IA, multiagentes, MCP e A2A|I|D3
+2027-01-09|MLOps, nuvem, ética, explicabilidade, viés e IA no desenvolvimento|I|Processo iterativo, Scrum, Kanban e MVP|S|Python: análise exploratória e visualização
+2027-01-10|60 questões dos assuntos já vistos, com D4|1|||Ajustar a semana 3
+2027-01-11|Requisitos, histórias do usuário, critérios de aceitação, prototipação, UX e storytelling|S|Testes de software, automação e SonarQube|S|Escrever 3 histórias com critérios de aceitação
+2027-01-12|CI/CD, Docker, Kubernetes e observabilidade|S|MVC, N camadas e cliente/servidor|A|Resumo: logs, métricas e rastreamento
+2027-01-13|Microsserviços, eventos, mensageria, cloud native e modernização|A|REST, SOAP, WSDL, UDDI, gRPC, XML, XSLT e JSON|A|D5
+2027-01-14|API Gateway, OData, OAuth, JWT e single sign-on|A|LGPD: princípios, bases legais, dados sensíveis, agentes e direitos|G|Tabela de bases legais, de memória
+2027-01-15|SOLID, padrões de projeto e componentização|A|BPMN, melhoria contínua e gestão de projetos|G|D6
+2027-01-16|Algoritmos, estruturas de dados, orientação a objetos, C#, VB.NET e VB6|V|Cache, escalabilidade, síncrono e assíncrono, servidores de aplicação, mobile e W3C|A|Recuperar atrasos
+2027-01-17|60 questões de todo o edital, com D7|2|||Consultar o local de prova em sarah.br/rh
+2027-01-18|Windows Forms, WPF, MVVM, ORM e Entity Framework|V|ASP.NET, MVC, Razor e Web APIs|V|Comparar MVC e MVVM em 10 linhas
+2027-01-19|HTML5, CSS3, JavaScript, XMLHttpRequest, jQuery e Bootstrap|V|Vue.js, Node.js, Quasar e SPA|V|Prever a saída de 10 trechos de JavaScript
+2027-01-20|Git, TFS, Azure DevOps e Docker|V|Revisão: data warehouse e modelagem dimensional|D|D8
+2027-01-21|Revisão: SQL e PL/SQL|D|Revisão: Python|P|Refazer as consultas de 3/1 sem apoio
+2027-01-22|Revisão: aprendizado de máquina, redes neurais e linguagem natural|I|Revisão: IA generativa, agentes, MCP e A2A|I|D9
+2027-01-23|Revisão: engenharia de software e DevOps|S|Revisão: arquitetura e APIs|A|Reescrever a discursiva mais fraca
+2027-01-24|60 questões de todo o edital, com D10|3|||Ajustar a semana 5
+2027-01-25|Normalização, transações e planos de execução|D|Big data, NoSQL e bancos vetoriais|D|Resumo de 1 página de dados
+2027-01-26|C#, ASP.NET e Entity Framework|V|Frontend, Git e Azure DevOps|V|Resumo de 1 página de desenvolvimento
+2027-01-27|LGPD, BPMN e projetos|G|SOLID e padrões de projeto|A|D11
+2027-01-28|Assunto mais fraco do simulado 3|X|Segundo mais fraco do simulado 3|X|Resumo de 1 página de IA e arquitetura
+2027-01-29|Refazer as 47 erradas do primeiro simulado|X|Refazer os erros dos simulados 1 a 3|X|D12
+2027-01-30|Reler os resumos de 1 página|X|||Separar documento original e caneta preta transparente
+2027-01-31|||||`;
+const DISC=[['2027-01-02','Modelo dimensional','Uma rede de hospitais quer analisar internações por unidade, período e especialidade. Proponha um modelo dimensional, indicando granularidade, fato e dimensões, e explique como tratar a mudança de especialidade de um médico ao longo do tempo.'],
+['2027-01-06','ETL e ELT','Três sistemas legados devem alimentar uma base única de pacientes. Compare ETL e ELT, escolha uma abordagem e descreva como tratar duplicidade, falhas de carga e rastreabilidade.'],
+['2027-01-08','Desempenho em Oracle','Uma consulta Oracle ao histórico de atendimentos ficou lenta com o crescimento da tabela. Descreva como diagnosticar o problema pelo plano de execução, discuta o uso de índices e cite uma desvantagem deles.'],
+['2027-01-10','Assistente de IA generativa','A instituição quer um assistente de IA generativa que consulte protocolos internos. Descreva a arquitetura, o papel do MCP e as medidas para reduzir respostas incorretas e proteger dados.'],
+['2027-01-13','CI/CD e observabilidade','As implantações de um sistema clínico são manuais e geram falhas. Proponha um pipeline de CI/CD com testes e análise estática, e explique como a observabilidade ajuda após o deploy.'],
+['2027-01-15','LGPD em dados de saúde','Um sistema tratará dados de saúde de pacientes. À luz da LGPD, explique por que são dados sensíveis, indique bases legais possíveis e proponha medidas técnicas de proteção.'],
+['2027-01-17','Modernização de legado','Um sistema desktop em VB6 concentra regras críticas de negócio. Proponha uma estratégia de modernização gradual, comparando monólito e microsserviços e apontando riscos.'],
+['2027-01-20','API REST segura','Uma API REST em ASP.NET será usada por aplicações web e parceiros externos. Explique o papel de OAuth, JWT e API Gateway e proponha boas práticas de projeto e segurança.'],
+['2027-01-22','Viés em modelos','Um modelo que prioriza pacientes em fila apresenta desempenho desigual entre grupos. Discuta causas de viés, métricas adequadas, explicabilidade e supervisão humana.'],
+['2027-01-24','Métodos ágeis e requisitos','Um produto de agendamento tem requisitos instáveis. Explique como Scrum, histórias do usuário, critérios de aceitação e MVP ajudam, e escreva um exemplo de história com seus critérios.'],
+['2027-01-27','Bancos vetoriais','A busca textual em documentos clínicos não encontra termos equivalentes. Explique embeddings e bancos vetoriais, compare com um banco relacional e proponha uma solução integrada.'],
+['2027-01-29','Tema surpresa','Peça ao Claude um enunciado inédito e responda no tempo da prova.']];
+const WK=[['2026-12-30','Data warehouse e modelagem'],['2027-01-04','Oracle, Python e IA'],['2027-01-11','Software, arquitetura e LGPD'],['2027-01-18','.NET, web e revisão'],['2027-01-25','Revisão final']];
+const NM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],NL=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const DAYS=RAW.split('\n').map(l=>{const [id,a,ta,b,tb,f]=l.split('|'),dt=new Date(id+'T12:00'),w=dt.getDay(),we=w==0||w==6;
+ const d={id,w,s:dt.getDate()+'/'+(dt.getMonth()+1),wk:WK.filter(x=>x[0]<=id).length-1,B:[],Q:[]};
+ const add=(k,n,t,h)=>d.B.push({k,n,t,h});
+ const dn=/^D\d+$/.test(f)?+f.slice(1):0,ft=dn?`Discursiva ${f}: ${DISC[dn-1][1]}`:f;
+ if(!a)d.off=id=='2027-01-31'?'Prova':'Folga';
+ else if(/\d/.test(ta)){d.sim=+ta;add('S','Simulado '+ta,a,4);add('C','Correção','Corrigir e anotar os erros por assunto',3);add('F','Fechamento',f,1)}
+ else if(id=='2027-01-30'){add('A','Revisão leve',a,2);add('F','Fechamento',ft,1)}
+ else if(!b){add('A','Teoria',a,1);add('Q','Questões','Questões do assunto no TEC',1);add('F','Fechamento',ft,1);d.Q=[['a',ta]]}
+ else{const h=we?2:1.5;add('A','Assunto A',a,h);add('B','Assunto B',b,h);add('Q','Questões','Questões de A e B no TEC',h);add('F','Fechamento',ft,1);add('R','Revisão','Erros de ontem e de 7 dias atrás',we?1:.5);d.Q=[['a',ta],['b',tb]]}
+ return d});
+const by=Object.fromEntries(DAYS.map(d=>[d.id,d]));
+const iso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let today=iso(),st={},ready=false,sel=clamp(today),dirty=new Set,tm={};
+function clamp(t){return t<DAYS[0].id?DAYS[0].id:t>'2027-01-31'?'2027-01-31':t}
+const get=i=>st[i]||{},done=(d,k)=>!!get('dia-'+d.id)[k],hr=n=>String(Math.round(n*10)/10).replace('.',',')+' h',hm=h=>h%1?(h>1?Math.floor(h)+'h30':'30 min'):h+'h';
+const num=v=>typeof v=='number'&&isFinite(v)?v:null;
+const dis=()=>ready?'':'disabled';
+const bub=(d,b,c)=>`<button class="${c}" data-t="${d.id}|${b.k}" aria-pressed="false" aria-label="${b.n}, ${d.s}" ${dis()}><span class="o" aria-hidden="true">${b.k}</span></button>`;
+function draw(){
+ $('sheet').innerHTML=WK.map((w,i)=>`<div class="wk"><h3>Semana ${i+1}</h3><p>${w[1]}</p>${DAYS.filter(d=>d.wk==i).map(d=>`<div class="row" id="r-${d.id}"><button class="d" data-s="${d.id}">${NM[d.w]} ${d.s}</button>${d.off?`<i>${d.off}</i>`:d.B.map(b=>bub(d,b,'b')).join('')}</div>`).join('')}</div>`).join('');
+ $('discs').innerHTML=DISC.map((x,i)=>{const d=by[x[0]],k=d.sim?'S':'F',n=i+1;return `<div class="disc"><button data-t="${d.id}|${k}" aria-pressed="false" aria-label="Discursiva D${n} feita"><span class="o" aria-hidden="true">D${n}</span></button><details><summary>${x[1]} <em>${NM[d.w]} ${d.s}${d.sim?', no simulado '+d.sim:''}<span id="dn${n}"></span></em></summary><p>${x[2]}</p><div class="fld"><label for="nota${n}">Nota (0 a 50)<input id="nota${n}" inputmode="decimal" data-f="disc-${n}|nota|50"></label><label for="obs${n}">Correção e pontos a melhorar<textarea id="obs${n}" data-f="disc-${n}|obs"></textarea></label></div></details></div>`}).join('');
+ $('sims').innerHTML=DAYS.filter(d=>d.sim).map(d=>`<div><h3>Simulado ${d.sim}, ${NM[d.w].toLowerCase()} ${d.s}</h3><p>${d.B[0].t}.</p><label for="sa${d.sim}">Acertos em 60<input id="sa${d.sim}" inputmode="numeric" data-f="sim-${d.sim}|ac|60"></label><p id="sp${d.sim}"></p><label for="so${d.sim}">Assuntos a reforçar<textarea id="so${d.sim}" data-f="sim-${d.sim}|obs"></textarea></label></div>`).join('');
+ panel()}
+function panel(){const d=by[sel],i=DAYS.indexOf(d),k='dia-'+d.id;
+ const rel=sel==today?'Hoje: ':'';
+ $('day').innerHTML=`<div class="top"><h2>${rel}${NL[d.w]}, ${d.s}</h2><div class="nav"><button class="btn" id="prev" ${i?'':'disabled'}>Anterior</button><button class="btn" id="now">Hoje</button><button class="btn" id="next" ${i<DAYS.length-1?'':'disabled'}>Próximo</button></div></div>`+
+ (d.off?`<p>${d.off=='Prova'?'Dia da prova, no turno da manhã. Leve documento original com foto e caneta preta de corpo transparente. O celular fica desligado e lacrado.':'Folga. O cronograma volta no sábado, 2/1.'}</p>`:
+ `<div>${d.B.map(b=>`<button class="task" data-t="${d.id}|${b.k}" aria-pressed="false" ${dis()}><span class="o" aria-hidden="true">${b.k}</span><span class="t"><small>${b.n}</small>${b.t}</span><span>${hm(b.h)}</span></button>`).join('')}<p id="dh" class="key"></p></div>`)+
+ `<div class="side">${d.Q.length?'<h3>Questões do dia</h3>'+d.Q.map(([q,t],j)=>`<div class="q"><p>${d.Q.length>1?'Assunto '+'AB'[j]+': ':''}${T[t]}</p><label for="q${q}n">Feitas<input id="q${q}n" inputmode="numeric" data-f="${k}|${q}n|999"></label><label for="q${q}c">Acertos<input id="q${q}c" inputmode="numeric" data-f="${k}|${q}c|999"></label><span class="err" id="e${q}" role="alert"></span></div>`).join(''):''}<label for="nt">Anotações do dia<textarea id="nt" data-f="${k}|nt"></textarea></label></div>`;
+ paint()}
+function paint(){
+ document.querySelectorAll('[data-t]').forEach(e=>{const [i,k]=e.dataset.t.split('|');e.setAttribute('aria-pressed',!!get('dia-'+i)[k]);e.disabled=!ready});
+ document.querySelectorAll('[data-f]').forEach(e=>{e.disabled=!ready;if(e===document.activeElement)return;const [i,k]=e.dataset.f.split('|'),v=get(i)[k];if(e.dataset.bad)return;e.value=v==null?'':typeof v=='number'?String(v).replace('.',','):String(v)});
+ let H=0,due=0,late=0,W=WK.map(()=>[0,0]),A={},nq=0,cq=0;
+ for(const d of DAYS){let l=0;for(const b of d.B){W[d.wk][1]+=b.h;if(done(d,b.k)){H+=b.h;W[d.wk][0]+=b.h}else if(d.id<today){late++;l++}if(d.id<today)due+=b.h}
+  const r=$('r-'+d.id);r.className='row'+(d.id==sel?' sel':'')+(d.id==today?' today':'')+(l?' late':'');
+  const o=get('dia-'+d.id);for(const [q,t] of d.Q){const n=num(o[q+'n']),c=num(o[q+'c']);if(n>0&&c!=null&&c<=n){(A[t]??=[0,0])[0]+=c;A[t][1]+=n;nq+=n;cq+=c}}}
+ const tot=W.reduce((s,w)=>s+w[1],0),dd=DISC.filter(x=>done(by[x[0]],by[x[0]].sim?'S':'F')).length;
+ $('nums').innerHTML=[[hr(H),`de ${tot} h concluídas`],[late,late==1?'bloco atrasado':'blocos atrasados'],[dd+' de 12','discursivas feitas'],[nq?Math.round(cq/nq*100)+'%':'0',nq?`de acerto em ${nq} questões`:'questões registradas']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const bar=(n,p,v)=>`<div class="bar"><span>${n}</span><div><i style="width:${p}%"></i></div><span>${v}</span></div>`;
+ $('weeks').innerHTML=W.map((w,i)=>bar('Semana '+(i+1),w[0]/w[1]*100,`${String(w[0]).replace('.',',')} de ${w[1]} h`)).join('');
+ $('acc').innerHTML=Object.keys(T).filter(t=>t!='X'||A.X).map(t=>{const a=A[t];return bar(T[t],a?a[0]/a[1]*100:0,a?`${Math.round(a[0]/a[1]*100)}% (${a[0]}/${a[1]})`:'sem dados')}).join('');
+ const d=by[sel];if($('dh'))$('dh').textContent=`${hr(d.B.reduce((s,b)=>s+(done(d,b.k)?b.h:0),0))} de ${hr(d.B.reduce((s,b)=>s+b.h,0))} neste dia`;
+ for(const [q] of d.Q){const o=get('dia-'+d.id);$('e'+q).textContent=num(o[q+'c'])!=null&&o[q+'c']>(num(o[q+'n'])??0)?'Os acertos passam do total de questões feitas.':''}
+ DISC.forEach((x,i)=>{const n=num(get('disc-'+(i+1)).nota);$('dn'+(i+1)).textContent=n==null?'':', nota '+String(n).replace('.',',')});
+ for(const s of[1,2,3]){const n=num(get('sim-'+s).ac);$('sp'+s).textContent=n==null?'Sem resultado registrado.':`${Math.round(n/60*100)}% de acerto`}
+ const L=Math.round((new Date('2027-01-31T12:00')-new Date(today+'T12:00'))/864e5);$('left').textContent=L>0?L:L?'':'Hoje';$('leftt').textContent=L>1?'dias para a prova de 31/1':L==1?'dia para a prova de 31/1':L?'A prova foi em 31/1':'é o dia da prova'}
+const say=(t,b)=>{$('msg').textContent=t;$('msg').className=b?'bad':''};
+function put(i,k,v,wait){if(!ready)return;st[i]={...get(i),[k]:v};dirty.add(i);say('Salvando…');clearTimeout(tm[i]);tm[i]=setTimeout(save,wait||0);paint()}
+// O progresso fica no localStorage deste navegador, na chave abaixo.
+const KEY='cronograma-prova-v1';
+const read=()=>{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o=='object'&&!Array.isArray(o)?o:{}};
+function save(){try{const all=read();for(const i of dirty)all[i]=st[i];localStorage.setItem(KEY,JSON.stringify(all));st=all;dirty.clear();say('Progresso salvo neste navegador')}catch(e){say('Não foi possível salvar neste navegador. Baixe uma cópia do progresso.',1)}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t]'),s=e.target.closest('[data-s]');
+ if(t){const [i,k]=t.dataset.t.split('|');put('dia-'+i,k,!get('dia-'+i)[k]);return}
+ const go=x=>{document.activeElement?.blur();sel=x;panel()},i=DAYS.findIndex(d=>d.id==sel);
+ if(s){go(s.dataset.s);$('day').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(e.target.id=='prev'){go(DAYS[i-1].id);$('prev').focus()}else if(e.target.id=='next'){go(DAYS[i+1].id);$('next').focus()}else if(e.target.id=='now'){go(clamp(today));$('now').focus()}});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const [i,k,max]=f.split('|');let v=e.target.value;
+ if(max){const s=v.trim().replace(',','.'),n=Number(s),bad=s!==''&&(!isFinite(n)||n<0||n>+max||(k!='nota'&&n%1));e.target.setCustomValidity(bad?'Valor inválido':'');if(bad){e.target.dataset.bad=1;say(`Digite um número de 0 a ${max}.`,1);return}delete e.target.dataset.bad;v=s===''?null:n}
+ put(i,k,v,700)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso()!=today){today=iso();paint()}});
+addEventListener('pagehide',()=>{if(dirty.size)save()});
+addEventListener('storage',e=>{if(e.key==KEY){const mine=[...dirty].map(i=>[i,st[i]]);try{st=read()}catch{return}for(const [i,v] of mine)st[i]=v;paint()}});
+$('exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='progresso-'+iso()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||typeof o!='object'||Array.isArray(o)||!Object.entries(o).every(([k,v])=>/^(dia|disc|sim)-/.test(k)&&v&&typeof v=='object'))throw 0;st={...st,...o};Object.keys(o).forEach(k=>dirty.add(k));save();paint()}catch{say('Este arquivo não é uma cópia do progresso.',1)}};
+try{st=read();ready=true;say('Seu progresso é salvo neste navegador')}catch{ready=true;say('Este navegador não permite salvar. Baixe uma cópia antes de sair.',1)}
+draw();
+}</script></body></html>
